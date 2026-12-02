@@ -1,0 +1,237 @@
+.sk-ibu-header {
+  margin-bottom: 22px;
+}
+
+.sk-ibu-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-blue-600);
+  margin-bottom: 4px;
+}
+
+.sk-ibu-title {
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  color: var(--color-navy-900);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.sk-ibu-sub {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* Filter Pills & Search */
+.sk-ibu-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.sk-ibu-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sk-ibu-pill {
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.sk-ibu-pill:hover {
+  border-color: var(--color-blue-600);
+  color: var(--color-blue-600);
+}
+
+.sk-ibu-pill.active {
+  background-color: var(--color-blue-600);
+  border-color: var(--color-blue-600);
+  color: var(--color-white);
+}
+
+.sk-ibu-search {
+  position: relative;
+  width: 280px;
+  display: flex;
+  align-items: center;
+}
+
+.sk-ibu-search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.sk-ibu-search input {
+  width: 100%;
+  height: 38px;
+  padding: 8px 14px 8px 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--color-navy-900);
+  outline: none;
+}
+
+.sk-ibu-search input:focus {
+  border-color: var(--color-blue-600);
+}
+
+/* Grid */
+.sk-ibu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.sk-ibu-empty {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 36px 24px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* Pagination */
+.sk-ibu-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.sk-ibu-page-btn,
+.sk-ibu-page-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-navy-900);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sk-ibu-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sk-ibu-page-num.active {
+  background-color: var(--color-navy-900);
+  border-color: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+/* Reader Modal */
+.sk-ibu-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 41, 66, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 60;
+}
+
+.sk-ibu-modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-floating);
+}
+
+.sk-ibu-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.sk-ibu-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  padding: 4px;
+}
+
+.sk-ibu-modal-title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--color-navy-900);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.sk-ibu-modal-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+}
+
+.sk-ibu-modal-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sk-ibu-modal-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.sk-ibu-modal-body {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+@media (max-width: 1080px) {
+  .sk-ibu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .sk-ibu-search {
+    width: 100%;
+  }
+
+  .sk-ibu-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,211 @@
+.sk-pub-track-hero {
+  padding: 56px 0 40px;
+  text-align: center;
+}
+
+.sk-pub-track-inner {
+  max-width: 760px;
+}
+
+.sk-pub-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-blue-600);
+  margin-bottom: 8px;
+}
+
+.sk-pub-track-title {
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: var(--color-navy-900);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.sk-pub-track-sub {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  margin-bottom: 28px;
+}
+
+.sk-pub-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 6px 6px 6px 22px;
+  box-shadow: var(--shadow-card);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.sk-pub-search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-navy-900);
+  background: transparent;
+  min-width: 0;
+}
+
+.sk-pub-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--color-blue-600);
+  color: var(--color-white);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.sk-pub-search-btn:hover {
+  background-color: var(--color-blue-700);
+}
+
+.sk-pub-demo-chips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.sk-pub-chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sk-pub-chip.active {
+  background-color: var(--color-blue-50);
+  border-color: var(--color-blue-600);
+  color: var(--color-blue-600);
+}
+
+.sk-pub-result-wrap {
+  padding-bottom: 72px;
+}
+
+.sk-pub-result-card {
+  max-width: 920px;
+  margin: 0 auto;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  box-shadow: var(--shadow-card);
+}
+
+.sk-pub-result-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sk-pub-ticket-id {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-navy-900);
+}
+
+.sk-pub-ticket-date {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.sk-pub-privacy-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background-color: var(--color-blue-50);
+  color: var(--color-navy-900);
+  font-size: 0.8125rem;
+  margin-bottom: 16px;
+}
+
+.sk-pub-timeline-wrap {
+  margin-top: 22px;
+}
+
+.sk-pub-timeline-wrap h3 {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--color-navy-900);
+  margin-bottom: 12px;
+}
+
+.sk-pub-timeline {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 6px;
+}
+
+.sk-pub-timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.sk-pub-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-text-muted);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.sk-pub-notfound {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid #fecaca;
+  background-color: #fef2f2;
+  color: #991b1b;
+  font-size: 0.875rem;
+}
+
+.sk-pub-notfound h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 640px) {
+  .sk-pub-result-card {
+    padding: 20px 16px;
+  }
+
+  .sk-pub-result-top {
+    flex-direction: column;
+  }
+}

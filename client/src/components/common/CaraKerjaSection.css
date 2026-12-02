@@ -1,0 +1,165 @@
+.sk-workflow-section {
+  background-color: var(--color-blue-50);
+  padding: 64px 0 72px;
+}
+
+.sk-workflow-header {
+  max-width: 560px;
+  margin-bottom: 40px;
+}
+
+.sk-pill-navy {
+  display: inline-block;
+  padding: 6px 14px;
+  background-color: var(--color-navy-900);
+  color: var(--color-white);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.sk-workflow-title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: var(--color-navy-900);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.sk-workflow-subtitle {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.sk-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.sk-step-wrapper {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.sk-step-card {
+  width: 100%;
+  background-color: var(--color-white);
+  border: 1px solid #e6eef8;
+  border-radius: var(--radius-lg);
+  padding: 28px 20px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(15, 41, 66, 0.04);
+  position: relative;
+  z-index: 2;
+}
+
+.sk-step-card.is-final {
+  background: linear-gradient(180deg, #ffffff 0%, #effcf3 100%);
+  border-color: #d1fae5;
+}
+
+.sk-step-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.sk-step-icon.blue {
+  background-color: var(--color-blue-100);
+  color: var(--color-blue-600);
+}
+
+.sk-step-icon.blue-solid {
+  background-color: var(--color-blue-100);
+  color: var(--color-blue-600);
+}
+
+.sk-step-icon.green {
+  background-color: var(--color-green-100);
+  color: var(--color-green-600);
+}
+
+.sk-step-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  margin-bottom: 8px;
+}
+
+.sk-step-desc {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.sk-step-connector {
+  position: absolute;
+  top: 50%;
+  right: -28px;
+  width: 28px;
+  height: 2px;
+  z-index: 1;
+}
+
+.sk-step-connector.blue {
+  background-color: var(--color-blue-600);
+}
+
+.sk-step-connector.green {
+  background-color: var(--color-green-500);
+}
+
+.sk-step-connector::before,
+.sk-step-connector::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: inherit;
+}
+
+.sk-step-connector::before {
+  left: -3px;
+}
+
+.sk-step-connector::after {
+  right: -3px;
+}
+
+@media (max-width: 1024px) {
+  .sk-workflow-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .sk-step-connector {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .sk-workflow-section {
+    padding: 48px 0;
+  }
+
+  .sk-workflow-grid {
+    grid-template-columns: 1fr;
+  }
+}

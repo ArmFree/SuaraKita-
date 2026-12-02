@@ -1,0 +1,353 @@
+.sk-admin-shell {
+  min-height: 100vh;
+  display: flex;
+  background-color: var(--color-bg-subtle);
+}
+
+/* Sidebar (#183858 navy with rounded top-right corner matching Figma) */
+.sk-admin-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background-color: #183858;
+  border-top-right-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 16px 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 40;
+}
+
+.sk-admin-sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 4px 10px 32px;
+}
+
+.sk-admin-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-white);
+  letter-spacing: -0.02em;
+}
+
+.sk-admin-close {
+  display: none;
+  position: absolute;
+  right: 4px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 4px;
+}
+
+.sk-admin-nav {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 22px;
+}
+
+.sk-admin-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sk-admin-group-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sk-admin-group-title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 0 12px 6px;
+}
+
+.sk-admin-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sk-admin-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+}
+
+.sk-admin-link.active {
+  background-color: #285b85;
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+/* Main & Topbar */
+.sk-admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sk-admin-topbar {
+  height: 76px;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.sk-admin-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  max-width: 460px;
+}
+
+.sk-admin-menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--color-navy-900);
+  padding: 6px;
+}
+
+.sk-admin-search {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.sk-admin-search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.sk-admin-search input {
+  width: 100%;
+  height: 40px;
+  padding: 8px 14px 8px 38px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-subtle);
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--color-navy-900);
+  outline: none;
+}
+
+.sk-admin-search input:focus {
+  border-color: var(--color-blue-600);
+  background-color: var(--color-white);
+}
+
+.sk-admin-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.sk-role-switcher {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 8px;
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+}
+
+.sk-role-switcher button {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.sk-role-switcher button.active {
+  background-color: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+.sk-admin-restricted {
+  max-width: 540px;
+  margin: 48px auto;
+  background-color: var(--color-white);
+  border: 1px solid #fecaca;
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  color: #991b1b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sk-admin-restricted h2 {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.sk-admin-restricted p {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.sk-admin-restricted-btn {
+  margin-top: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  background-color: var(--color-blue-600);
+  color: var(--color-white);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.sk-admin-bell {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-navy-900);
+}
+
+.sk-admin-bell:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+.sk-admin-bell-dot {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-blue-600);
+  border: 1.5px solid var(--color-white);
+}
+
+.sk-admin-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sk-admin-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--color-blue-50);
+  color: var(--color-navy-900);
+  border: 1px solid var(--color-blue-100);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sk-admin-user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.sk-admin-user-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.sk-admin-user-role {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.sk-admin-content {
+  padding: 28px 32px 48px;
+  flex: 1;
+}
+
+.sk-admin-backdrop {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .sk-admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: 0 12px 32px rgba(15, 41, 66, 0.16);
+  }
+
+  .sk-admin-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sk-admin-close {
+    display: inline-flex;
+  }
+
+  .sk-admin-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 41, 66, 0.35);
+    z-index: 35;
+  }
+
+  .sk-admin-topbar {
+    padding: 0 16px;
+  }
+
+  .sk-admin-menu-btn {
+    display: inline-flex;
+  }
+
+  .sk-admin-content {
+    padding: 20px 16px 36px;
+  }
+}
+
+@media (max-width: 520px) {
+  .sk-admin-user-meta {
+    display: none;
+  }
+}

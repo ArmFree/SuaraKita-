@@ -1,0 +1,44 @@
+.sk-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sk-status-badge.blue {
+  background-color: var(--color-blue-100);
+  color: var(--color-blue-600);
+}
+
+.sk-status-badge.amber {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.sk-status-badge.indigo {
+  background-color: #e0e7ff;
+  color: #4338ca;
+}
+
+.sk-status-badge.green {
+  background-color: var(--color-green-100);
+  color: var(--color-green-600);
+}
+
+.sk-status-badge.red {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.sk-status-badge.orange {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+.sk-status-badge.neutral {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="authSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d2b4e" />
+      <stop offset="60%" stop-color="#285078" />
+      <stop offset="100%" stop-color="#6e8ba8" />
+    </linearGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.95" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="500" fill="url(#authSky)" />
+  <circle cx="460" cy="110" r="160" fill="#e2e8f0" opacity="0.12" />
+  <path d="M290 500 L430 60 L540 500 Z" fill="url(#arch)" />
+  <g stroke="#e2e8f0" stroke-width="2" opacity="0.35">
+    <line x1="430" y1="60" x2="320" y2="500" />
+    <line x1="430" y1="60" x2="355" y2="500" />
+    <line x1="430" y1="60" x2="390" y2="500" />
+    <line x1="430" y1="60" x2="430" y2="500" />
+    <line x1="430" y1="60" x2="470" y2="500" />
+    <line x1="430" y1="60" x2="505" y2="500" />
+  </g>
+  <path d="M0 370 Q150 320 320 390 T600 350 L600 500 L0 500 Z" fill="#0b1e36" opacity="0.75" />
+</svg>
