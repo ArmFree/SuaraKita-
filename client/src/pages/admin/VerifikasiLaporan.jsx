@@ -69,10 +69,10 @@ export default function VerifikasiLaporan() {
     setAccessDenied(false);
     try {
       const res = await apiRequest(`/complaints/${id}`);
-      const c = res.data?.complaint;
+      const c = res.data;
       setComplaint(c || null);
-      setHistory(res.data?.history || []);
-      setAttachments(res.data?.attachments || []);
+      setHistory(c?.history || []);
+      setAttachments(c?.attachments || []);
       setAssignedTo(c?.assigned_to || '');
 
       if (role === 'admin' && c?.district_id) {

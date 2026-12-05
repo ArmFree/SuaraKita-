@@ -74,8 +74,33 @@ export default function ComplaintChatPanel({
 
     socket.on('receive_message', (msg) => {
       if (!active) return;
+
       setMessages((prev) => {
-        if (prev.some((m) => m.chat_id === msg.chat_id)) return prev;
+        // Pesan dari server sudah ada, jangan tambahkan lagi.
+        if (prev.some((m) => m.chat_id === msg.chat_id)) {
+          return prev;
+        }
+
+        // Cocokkan pesan server dengan pesan sementara milik pengirim.
+        const pendingIndex = prev.findIndex(
+          (m) =>
+            m.pending &&
+            m.isi === msg.isi &&
+            (
+              (currentUserId && msg.sender_id === currentUserId) ||
+              (!currentUserId &&
+                m.sender_role === msg.sender_role)
+            )
+        );
+
+        // Jika ditemukan, ganti pesan sementara dengan pesan dari server.
+        if (pendingIndex !== -1) {
+          return prev.map((m, index) =>
+            index === pendingIndex ? msg : m
+          );
+        }
+
+        // Jika bukan pesan sementara milik sendiri, tambahkan pesan baru.
         return [...prev, msg];
       });
     });

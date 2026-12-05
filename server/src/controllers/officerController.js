@@ -40,7 +40,7 @@ export async function listOfficers(req, res, next) {
              u.district_id, u.village_id, u.is_active, u.created_at,
              d.nama AS district_name,
              v.nama AS village_name,
-             COUNT(c.pengaduan_id) FILTER (
+             COUNT(c.laporan_id) FILTER (
                WHERE c.status NOT IN ('Draft', 'Selesai', 'Ditolak')
              )::int AS active_cases
       FROM users u

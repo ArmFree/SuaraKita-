@@ -174,22 +174,58 @@ export async function createComplaint(req, res, next) {
 
     await client.query('BEGIN');
 
-    const insertRes = await client.query(
-      `INSERT INTO complaints
-        (ticket_number, user_id, village_id, kategori_id, judul, deskripsi, lokasi, status, is_private)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, TRUE)
-       RETURNING laporan_id, ticket_number, status, created_at, updated_at`,
-      [
-        ticketNumber,
-        req.user.userId,
-        villageId,
-        kategoriId,
-        judul.trim(),
-        deskripsi.trim(),
-        lokasi ? String(lokasi).trim() : null,
-        targetStatus,
-      ]
-    );
+
+const insertRes = await client.query(
+  `WITH target_district AS (
+     SELECT district_id
+     FROM villages
+     WHERE village_id = $3
+   ),
+   candidate AS (
+     SELECT u.user_id
+     FROM users u
+     CROSS JOIN target_district td
+     WHERE u.role = 'petugas'
+       AND u.is_active = TRUE
+       AND (
+         u.village_id = $3
+         OR (
+           u.village_id IS NULL
+           AND u.district_id = td.district_id
+         )
+       )
+       AND $8 <> 'Draft'
+     ORDER BY
+       CASE WHEN u.village_id = $3 THEN 0 ELSE 1 END,
+       (
+         SELECT COUNT(*)
+         FROM complaints c
+         WHERE c.assigned_to = u.user_id
+           AND c.status NOT IN ('Draft', 'Selesai', 'Ditolak')
+       ) ASC,
+       u.created_at ASC
+     LIMIT 1
+   )
+   INSERT INTO complaints
+     (ticket_number, user_id, village_id, kategori_id,
+      assigned_to, judul, deskripsi, lokasi, status, is_private)
+   VALUES
+     ($1, $2, $3, $4, (SELECT user_id FROM candidate),
+      $5, $6, $7, $8, TRUE)
+   RETURNING laporan_id, ticket_number, status,
+             assigned_to, created_at, updated_at`,
+  [
+    ticketNumber,
+    req.user.userId,
+    villageId,
+    kategoriId,
+    judul.trim(),
+    deskripsi.trim(),
+    lokasi ? String(lokasi).trim() : null,
+    targetStatus,
+  ]
+);
+
 
     const created = insertRes.rows[0];
 
