@@ -10,7 +10,8 @@
   "dev": "node --watch src/server.js",
   "migrate": "node src/db/migrate.js",
   "seed": "node src/db/seed.js",
-  "seed:demo": "node src/db/seedDemo.js"
+  "seed:demo": "node src/db/seedDemo.js",
+  "seed:production": "node src/db/seedProduction.js"
 },
   "dependencies": {
     "bcryptjs": "^2.4.3",
