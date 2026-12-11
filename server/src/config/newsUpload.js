@@ -2,12 +2,11 @@ import fs from 'node:fs/promises';
 import fsSync from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
 import multer from 'multer';
 import { env } from './env.js';
+import { UPLOADS_DIR } from './upload.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const NEWS_UPLOADS_DIR = path.resolve(__dirname, '../../uploads/news');
+export const NEWS_UPLOADS_DIR = path.join(UPLOADS_DIR, 'news');
 
 if (!fsSync.existsSync(NEWS_UPLOADS_DIR)) {
   fsSync.mkdirSync(NEWS_UPLOADS_DIR, { recursive: true });
