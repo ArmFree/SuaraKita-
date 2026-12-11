@@ -130,6 +130,7 @@ export async function registerCitizen(req, res, next) {
       message: 'Registrasi berhasil.',
       data: {
         user: sanitizeUser(createdUser),
+        token,
         redirectTo: getRedirectPath('warga'),
       },
     });
@@ -191,6 +192,7 @@ export async function login(req, res, next) {
       message: 'Login berhasil.',
       data: {
         user: sanitizeUser(user),
+        token,
         redirectTo: getRedirectPath(user.role),
       },
     });

@@ -1,11 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Download, FileText, AlertCircle } from 'lucide-react';
 import AdminLayout from '../../components/layout/AdminLayout';
-import { apiRequest } from '../../api/client';
+import { apiRequest, downloadProtectedFile } from '../../api/client';
 import './AdminShared.css';
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
 
 export default function StatistikAdmin() {
   const [filters, setFilters] = useState({
@@ -89,10 +86,14 @@ export default function StatistikAdmin() {
   };
   const categoryBreakdown = stats?.categoryBreakdown || [];
 
-  const handleExport = (type) => {
+  const handleExport = async (type) => {
     const qs = buildQueryString();
-    const url = `${API_BASE_URL}/admin/export/${type}${qs ? `?${qs}` : ''}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const path = `/admin/export/${type}${qs ? `?${qs}` : ''}`;
+    try {
+      await downloadProtectedFile(path, `statistik-suarakita.${type}`);
+    } catch (err) {
+      setError(err.message || `Gagal mengekspor ${type.toUpperCase()}.`);
+    }
   };
 
   return (

@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { apiRequest } from '../api/client';
+import { apiRequest, clearAuthToken } from '../api/client';
 
 const AuthContext = createContext(null);
 
@@ -12,7 +12,10 @@ export function AuthProvider({ children }) {
       const res = await apiRequest('/auth/me');
       setUser(res.data?.user || null);
       return res.data?.user || null;
-    } catch {
+    } catch (err) {
+      if (err?.status === 401) {
+        clearAuthToken();
+      }
       setUser(null);
       return null;
     } finally {
@@ -30,6 +33,7 @@ export function AuthProvider({ children }) {
     } catch {
       // Clear local session state even if network request fails
     } finally {
+      clearAuthToken();
       setUser(null);
     }
   }, []);

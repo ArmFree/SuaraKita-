@@ -4,7 +4,7 @@ import { Search, Download, ChevronLeft, ChevronRight } from 'lucide-react';
 import AdminLayout from '../../components/layout/AdminLayout';
 import StatusBadge from '../../components/common/StatusBadge';
 import { useAdminRole } from '../../context/AdminRoleContext';
-import { apiRequest } from '../../api/client';
+import { apiRequest, downloadProtectedFile } from '../../api/client';
 import './AdminShared.css';
 
 const OFFICIAL_STATUSES = [
@@ -17,8 +17,6 @@ const OFFICIAL_STATUSES = [
 ];
 
 const PAGE_SIZE = 10;
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
 
 function formatDate(iso) {
   if (!iso) return '-';
@@ -68,16 +66,19 @@ export default function KelolaLaporan() {
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
-  const handleExportCsv = () => {
+  const handleExportCsv = async () => {
     const params = new URLSearchParams();
     if (statusFilter !== 'ALL') {
       params.set('status', statusFilter);
     }
-    window.open(
-      `${API_BASE_URL}/admin/export/csv?${params.toString()}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
+    try {
+      await downloadProtectedFile(
+        `/admin/export/csv?${params.toString()}`,
+        'laporan-suarakita.csv'
+      );
+    } catch (err) {
+      setError(err.message || 'Gagal mengekspor CSV.');
+    }
   };
 
   return (

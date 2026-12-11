@@ -14,11 +14,8 @@ import {
 import CitizenLayout from '../../components/layout/CitizenLayout';
 import StatusBadge from '../../components/common/StatusBadge';
 import ComplaintChatPanel from '../../components/complaints/ComplaintChatPanel';
-import { apiRequest } from '../../api/client';
+import { apiRequest, downloadProtectedFile } from '../../api/client';
 import './LaporanSaya.css';
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
 
 const STATUS_OPTIONS = [
   { value: 'ALL', label: 'Semua status' },
@@ -309,17 +306,26 @@ export default function LaporanSaya() {
                 <strong style={{ fontSize: '0.8125rem' }}>Lampiran:</strong>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '6px' }}>
                   {selectedComplaint.attachments.map((att) => (
-                    <a
+                    <button
                       key={att.lampiran_id}
-                      href={`${API_BASE_URL}/attachments/${att.lampiran_id}`}
-                      target="_blank"
-                      rel="noreferrer"
+                      type="button"
+                      onClick={() =>
+                        downloadProtectedFile(
+                          `/attachments/${att.lampiran_id}`,
+                          att.file_name
+                        )
+                      }
                       className="sk-ls-cat-pill"
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '5px',
+                        cursor: 'pointer',
+                      }}
                     >
                       <Paperclip size={13} />
                       <span>{att.file_name}</span>
-                    </a>
+                    </button>
                   ))}
                 </div>
               </div>

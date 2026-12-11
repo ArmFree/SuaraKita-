@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { User, Mail, Phone, ShieldCheck, Eye, EyeOff } from 'lucide-react';
 import AuthLayout from '../../components/layout/AuthLayout';
 import { DEPOK_DISTRICTS } from '../../data/depokRegions';
-import { apiRequest } from '../../api/client';
+import { apiRequest, setAuthToken } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import './AuthForm.css';
 
@@ -151,6 +151,9 @@ export default function RegisterPage() {
           village_id: form.village,
         },
       });
+      if (res.data?.token) {
+        setAuthToken(res.data.token);
+      }
       if (res.data?.user) {
         setUser(res.data.user);
       }

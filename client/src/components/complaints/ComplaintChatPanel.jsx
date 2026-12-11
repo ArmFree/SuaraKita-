@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { io } from 'socket.io-client';
 import { Send, Wifi, WifiOff, RotateCcw, CheckCheck } from 'lucide-react';
-import { apiRequest } from '../../api/client';
+import { apiRequest, getAuthToken } from '../../api/client';
 import './ComplaintChatPanel.css';
 
 const SOCKET_URL =
@@ -51,8 +51,10 @@ export default function ComplaintChatPanel({
         if (active) setLoading(false);
       });
 
+    const token = getAuthToken();
     const socket = io(SOCKET_URL, {
       withCredentials: true,
+      auth: token ? { token } : undefined,
       autoConnect: true,
       reconnection: true,
     });

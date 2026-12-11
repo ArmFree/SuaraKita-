@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, ShieldCheck, Eye, EyeOff } from 'lucide-react';
 import AuthLayout from '../../components/layout/AuthLayout';
-import { apiRequest } from '../../api/client';
+import { apiRequest, setAuthToken } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import './AuthForm.css';
 
@@ -50,6 +50,9 @@ export default function LoginPage() {
         method: 'POST',
         body: { email: email.trim(), password },
       });
+      if (res.data?.token) {
+        setAuthToken(res.data.token);
+      }
       if (res.data?.user) {
         setUser(res.data.user);
       }
