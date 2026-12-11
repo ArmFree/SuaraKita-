@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Calendar, User, Eye, Share2, ArrowLeft, Check } from 'lucide-react';
 import PublicLayout from '../../components/layout/PublicLayout';
 import { apiRequest } from '../../api/client';
-import newsImg1 from '../../assets/news-1.svg';
+import { resolveNewsImageUrl } from '../../utils/newsImage';
 import './BeritaDetailPublic.css';
 
 function formatDate(iso) {
@@ -129,7 +129,7 @@ export default function BeritaDetailPublic() {
             </div>
 
             <img
-              src={newsImg1}
+              src={resolveNewsImageUrl(article.cover_image)}
               alt={article.judul}
               className="sk-bd-hero-img"
             />
@@ -161,7 +161,10 @@ export default function BeritaDetailPublic() {
                   to={`/berita/${item.news_id}`}
                   className="sk-bd-side-card"
                 >
-                  <img src={newsImg1} alt={item.judul} />
+                  <img
+                    src={resolveNewsImageUrl(item.cover_image)}
+                    alt={item.judul}
+                  />
                   <div>
                     <h3>{item.judul}</h3>
                     <span>

@@ -1,4 +1,8 @@
 import { query } from '../config/db.js';
+import {
+  uploadNewsCoverImage,
+  deleteNewsCoverImage,
+} from '../config/newsUpload.js';
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -116,8 +120,8 @@ export async function listAdminNews(req, res, next) {
 
     const [rowsRes, statsRes] = await Promise.all([
       query(
-        `SELECT n.news_id, n.kategori, n.judul, n.ringkasan, n.isi, n.tags,
-                n.status, n.view_count, n.published_at, n.created_at, n.updated_at,
+        `SELECT n.news_id, n.kategori, n.judul, n.ringkasan, n.isi, n.cover_image,
+                n.tags, n.status, n.view_count, n.published_at, n.created_at, n.updated_at,
                 u.nama AS author_name
          FROM news n
          JOIN users u ON u.user_id = n.author_id
@@ -182,13 +186,25 @@ export async function createAdminNews(req, res, next) {
       });
     }
 
-    const cleanTags = Array.isArray(tags)
-      ? tags.map((t) => String(t).trim()).filter(Boolean)
+    let parsedTags = tags;
+    if (typeof tags === 'string') {
+      try {
+        const candidate = JSON.parse(tags);
+        parsedTags = Array.isArray(candidate) ? candidate : tags.split(',');
+      } catch {
+        parsedTags = tags.split(',');
+      }
+    }
+
+    const cleanTags = Array.isArray(parsedTags)
+      ? parsedTags.map((t) => String(t).trim()).filter(Boolean)
       : [];
 
+    const coverImageUrl = req.file ? await uploadNewsCoverImage(req.file) : null;
+
     const insertRes = await query(
-      `INSERT INTO news (author_id, kategori, judul, ringkasan, isi, tags, status, published_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+      `INSERT INTO news (author_id, kategori, judul, ringkasan, isi, cover_image, tags, status, published_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
        RETURNING *`,
       [
         req.user.userId,
@@ -196,6 +212,7 @@ export async function createAdminNews(req, res, next) {
         judul.trim(),
         ringkasan ? String(ringkasan).trim() : null,
         isi.trim(),
+        coverImageUrl,
         cleanTags,
         status,
         status === 'Terbit' ? new Date() : null,
@@ -241,13 +258,35 @@ export async function updateAdminNews(req, res, next) {
     }
 
     const existing = existingRes.rows[0];
-    const { judul, kategori, ringkasan, isi, status } = req.body || {};
+    const {
+      judul,
+      kategori,
+      ringkasan,
+      isi,
+      status,
+      remove_cover_image: removeCoverImage,
+    } = req.body || {};
 
     if (status && !VALID_NEWS_STATUSES.includes(status)) {
       return res.status(400).json({
         success: false,
         message: 'Status berita tidak valid.',
       });
+    }
+
+    let nextCoverImage = existing.cover_image;
+    let oldImageToDelete = null;
+
+    if (req.file) {
+      nextCoverImage = await uploadNewsCoverImage(req.file);
+      if (existing.cover_image && existing.cover_image !== nextCoverImage) {
+        oldImageToDelete = existing.cover_image;
+      }
+    } else if (removeCoverImage === true || removeCoverImage === 'true') {
+      if (existing.cover_image) {
+        oldImageToDelete = existing.cover_image;
+      }
+      nextCoverImage = null;
     }
 
     const nextStatus = status || existing.status;
@@ -262,21 +301,27 @@ export async function updateAdminNews(req, res, next) {
            kategori = COALESCE($2, kategori),
            ringkasan = COALESCE($3, ringkasan),
            isi = COALESCE($4, isi),
-           status = $5,
-           published_at = $6,
+           cover_image = $5,
+           status = $6,
+           published_at = $7,
            updated_at = NOW()
-       WHERE news_id = $7
+       WHERE news_id = $8
        RETURNING *`,
       [
         judul ? String(judul).trim() : null,
         kategori ? String(kategori).trim() : null,
         ringkasan !== undefined ? String(ringkasan).trim() : null,
         isi ? String(isi).trim() : null,
+        nextCoverImage,
         nextStatus,
         nextPublishedAt,
         id,
       ]
     );
+
+    if (oldImageToDelete) {
+      await deleteNewsCoverImage(oldImageToDelete);
+    }
 
     await query(
       `INSERT INTO audit_logs (user_id, action, entity_type, entity_id, detail)
@@ -309,7 +354,7 @@ export async function deleteAdminNews(req, res, next) {
     }
 
     const deleted = await query(
-      'DELETE FROM news WHERE news_id = $1 RETURNING news_id, judul',
+      'DELETE FROM news WHERE news_id = $1 RETURNING news_id, judul, cover_image',
       [id]
     );
     if (deleted.rowCount === 0) {
@@ -317,6 +362,10 @@ export async function deleteAdminNews(req, res, next) {
         success: false,
         message: 'Berita tidak ditemukan.',
       });
+    }
+
+    if (deleted.rows[0].cover_image) {
+      await deleteNewsCoverImage(deleted.rows[0].cover_image);
     }
 
     await query(

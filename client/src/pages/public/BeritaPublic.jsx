@@ -12,8 +12,8 @@ import {
 import PublicLayout from '../../components/layout/PublicLayout';
 import NewsCard from '../../components/common/NewsCard';
 import { apiRequest } from '../../api/client';
+import { resolveNewsImageUrl } from '../../utils/newsImage';
 import heroDepok from '../../assets/hero-depok.svg';
-import newsImg1 from '../../assets/news-1.svg';
 import './BeritaPublic.css';
 
 const CATEGORIES = [
@@ -43,7 +43,7 @@ function mapArticle(row) {
     excerpt: row.ringkasan || '',
     date: formatDate(row.published_at || row.created_at),
     views: `${row.view_count || 0}x Dilihat`,
-    image: newsImg1,
+    image: resolveNewsImageUrl(row.cover_image),
   };
 }
 

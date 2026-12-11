@@ -7,10 +7,15 @@ import {
   CheckCircle2,
   Trash2,
   X,
+  ImagePlus,
 } from 'lucide-react';
 import AdminLayout from '../../components/layout/AdminLayout';
 import { apiRequest } from '../../api/client';
+import { resolveNewsImageUrl } from '../../utils/newsImage';
 import './AdminShared.css';
+
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
 
 function formatDate(iso) {
   if (!iso) return '—';
@@ -34,6 +39,11 @@ export default function InformasiBeritaAdmin() {
   const [error, setError] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
+  const [coverFile, setCoverFile] = useState(null);
+  const [coverPreview, setCoverPreview] = useState('');
+  const [removeCoverImage, setRemoveCoverImage] = useState(false);
+  const [imageError, setImageError] = useState('');
+  const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
     judul: '',
     kategori: 'Pengumuman',
@@ -66,8 +76,28 @@ export default function InformasiBeritaAdmin() {
     loadNews();
   }, [loadNews]);
 
+  const revokeObjectPreview = (url) => {
+    if (url && url.startsWith('blob:')) {
+      URL.revokeObjectURL(url);
+    }
+  };
+
+  const closeModal = () => {
+    revokeObjectPreview(coverPreview);
+    setModalOpen(false);
+    setCoverFile(null);
+    setCoverPreview('');
+    setRemoveCoverImage(false);
+    setImageError('');
+  };
+
   const openCreate = () => {
+    revokeObjectPreview(coverPreview);
     setEditingId(null);
+    setCoverFile(null);
+    setCoverPreview('');
+    setRemoveCoverImage(false);
+    setImageError('');
     setForm({
       judul: '',
       kategori: 'Pengumuman',
@@ -79,7 +109,12 @@ export default function InformasiBeritaAdmin() {
   };
 
   const openEdit = (item) => {
+    revokeObjectPreview(coverPreview);
     setEditingId(item.news_id);
+    setCoverFile(null);
+    setCoverPreview(item.cover_image ? resolveNewsImageUrl(item.cover_image, '') : '');
+    setRemoveCoverImage(false);
+    setImageError('');
     setForm({
       judul: item.judul,
       kategori: item.kategori,
@@ -90,25 +125,71 @@ export default function InformasiBeritaAdmin() {
     setModalOpen(true);
   };
 
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+      setImageError('Format foto harus JPG, JPEG, PNG, atau WEBP.');
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      setImageError('Ukuran foto maksimal 5 MB.');
+      return;
+    }
+
+    revokeObjectPreview(coverPreview);
+    setImageError('');
+    setCoverFile(file);
+    setCoverPreview(URL.createObjectURL(file));
+    setRemoveCoverImage(false);
+  };
+
+  const handleRemoveImage = () => {
+    revokeObjectPreview(coverPreview);
+    setCoverFile(null);
+    setCoverPreview('');
+    setImageError('');
+    if (editingId) {
+      setRemoveCoverImage(true);
+    }
+  };
+
   const handleSave = async (e) => {
     e.preventDefault();
     setError('');
+    setSaving(true);
     try {
+      const payload = new FormData();
+      payload.append('judul', form.judul);
+      payload.append('kategori', form.kategori);
+      payload.append('status', form.status);
+      payload.append('ringkasan', form.ringkasan);
+      payload.append('isi', form.isi);
+      if (coverFile) {
+        payload.append('cover_image', coverFile);
+      } else if (editingId && removeCoverImage) {
+        payload.append('remove_cover_image', 'true');
+      }
+
       if (editingId) {
         await apiRequest(`/admin/news/${editingId}`, {
           method: 'PATCH',
-          body: form,
+          body: payload,
         });
       } else {
         await apiRequest('/admin/news', {
           method: 'POST',
-          body: form,
+          body: payload,
         });
       }
-      setModalOpen(false);
+      closeModal();
       loadNews();
     } catch (err) {
       setError(err.message || 'Gagal menyimpan konten berita.');
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -327,7 +408,7 @@ export default function InformasiBeritaAdmin() {
           className="sk-adm-modal-backdrop"
           role="dialog"
           aria-modal="true"
-          onClick={() => setModalOpen(false)}
+          onClick={closeModal}
         >
           <div className="sk-adm-modal" onClick={(e) => e.stopPropagation()}>
             <div className="sk-adm-modal-head">
@@ -335,7 +416,7 @@ export default function InformasiBeritaAdmin() {
               <button
                 type="button"
                 className="sk-adm-modal-close"
-                onClick={() => setModalOpen(false)}
+                onClick={closeModal}
               >
                 <X size={20} />
               </button>
@@ -402,6 +483,98 @@ export default function InformasiBeritaAdmin() {
                 />
               </div>
               <div className="sk-adm-field">
+                <label>Foto Utama / Thumbnail Berita (Opsional)</label>
+                <input
+                  id="news-cover-input"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                  onChange={handleImageChange}
+                  style={{ display: 'none' }}
+                />
+
+                {coverPreview ? (
+                  <div
+                    style={{
+                      border: '1px solid var(--color-border)',
+                      borderRadius: '10px',
+                      overflow: 'hidden',
+                      backgroundColor: '#f8fafc',
+                    }}
+                  >
+                    <img
+                      src={coverPreview}
+                      alt="Preview thumbnail berita"
+                      style={{
+                        width: '100%',
+                        height: '180px',
+                        objectFit: 'cover',
+                        display: 'block',
+                      }}
+                    />
+                    <div
+                      style={{
+                        display: 'flex',
+                        gap: '8px',
+                        padding: '10px 12px',
+                        justifyContent: 'flex-end',
+                        borderTop: '1px solid var(--color-border)',
+                        backgroundColor: '#ffffff',
+                      }}
+                    >
+                      <label
+                        htmlFor="news-cover-input"
+                        className="sk-adm-btn-outline"
+                        style={{ cursor: 'pointer', margin: 0 }}
+                      >
+                        <ImagePlus size={14} />
+                        <span>Ganti Foto</span>
+                      </label>
+                      <button
+                        type="button"
+                        className="sk-adm-btn-outline"
+                        onClick={handleRemoveImage}
+                        style={{ color: '#b91c1c', borderColor: '#fecaca' }}
+                      >
+                        <Trash2 size={14} />
+                        <span>Hapus Foto</span>
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <label
+                    htmlFor="news-cover-input"
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '6px',
+                      padding: '20px 16px',
+                      border: '1.5px dashed #cbd5e1',
+                      borderRadius: '10px',
+                      backgroundColor: '#f8fafc',
+                      cursor: 'pointer',
+                      textAlign: 'center',
+                      color: 'var(--color-text-muted)',
+                      fontSize: '0.8125rem',
+                    }}
+                  >
+                    <ImagePlus size={22} />
+                    <strong style={{ color: 'var(--color-navy-900)' }}>
+                      Pilih Foto Berita
+                    </strong>
+                    <span>JPG, JPEG, PNG, atau WEBP (maks. 5 MB)</span>
+                  </label>
+                )}
+
+                {imageError && (
+                  <span style={{ color: '#b91c1c', fontSize: '0.75rem', marginTop: '4px' }}>
+                    {imageError}
+                  </span>
+                )}
+              </div>
+
+              <div className="sk-adm-field">
                 <label>Isi Lengkap Berita</label>
                 <textarea
                   rows={5}
@@ -415,12 +588,16 @@ export default function InformasiBeritaAdmin() {
                 <button
                   type="button"
                   className="sk-adm-btn-outline"
-                  onClick={() => setModalOpen(false)}
+                  onClick={closeModal}
                 >
                   Batal
                 </button>
-                <button type="submit" className="sk-adm-btn-primary">
-                  Simpan Konten
+                <button
+                  type="submit"
+                  className="sk-adm-btn-primary"
+                  disabled={saving}
+                >
+                  {saving ? 'Menyimpan...' : 'Simpan Konten'}
                 </button>
               </div>
             </form>

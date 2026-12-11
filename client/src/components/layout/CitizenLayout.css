@@ -49,6 +49,7 @@
 }
 
 .sk-sidebar-nav {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -58,6 +59,12 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.sk-sidebar-group-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .sk-sidebar-group-title {

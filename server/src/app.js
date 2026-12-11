@@ -17,18 +17,21 @@ import complaintRoutes from './routes/complaintRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
 import newsRoutes from './routes/newsRoutes.js';
 import adminNewsRoutes from './routes/adminNewsRoutes.js';
-import feedRoutes from './routes/feedRoutes.js';
-import adminFeedRoutes from './routes/adminFeedRoutes.js';
 import adminCategoryRoutes from './routes/adminCategoryRoutes.js';
 import emergencyRoutes from './routes/emergencyRoutes.js';
 import adminEmergencyRoutes from './routes/adminEmergencyRoutes.js';
 import adminStatsRoutes from './routes/adminStatsRoutes.js';
 import adminOfficerRoutes from './routes/adminOfficerRoutes.js';
+import { NEWS_UPLOADS_DIR } from './config/newsUpload.js';
 
 const app = express();
 
 app.use(attachRequestId);
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
 app.use(
   cors({
     origin: env.clientOrigin,
@@ -38,6 +41,7 @@ app.use(
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+app.use('/uploads/news', express.static(NEWS_UPLOADS_DIR));
 
 // Health check endpoint (SRS Stage 4 foundation)
 app.get('/api/v1/health', async (req, res) => {
@@ -65,8 +69,6 @@ app.use('/api/v1/complaints', complaintRoutes);
 app.use('/api/v1/notifications', notificationRoutes);
 app.use('/api/v1/news', newsRoutes);
 app.use('/api/v1/admin/news', adminNewsRoutes);
-app.use('/api/v1/feed', feedRoutes);
-app.use('/api/v1/admin/feed', adminFeedRoutes);
 app.use('/api/v1/admin/categories', adminCategoryRoutes);
 app.use('/api/v1/emergency-contacts', emergencyRoutes);
 app.use('/api/v1/admin/emergency-contacts', adminEmergencyRoutes);

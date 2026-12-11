@@ -22,7 +22,6 @@ import KelolaLaporan from './pages/admin/KelolaLaporan';
 import VerifikasiLaporan from './pages/admin/VerifikasiLaporan';
 import KelolaPetugas from './pages/admin/KelolaPetugas';
 import InformasiBeritaAdmin from './pages/admin/InformasiBeritaAdmin';
-import ModerasiFeed from './pages/admin/ModerasiFeed';
 import StatistikAdmin from './pages/admin/StatistikAdmin';
 import KelolaKategori from './pages/admin/KelolaKategori';
 import KelolaKontakDarurat from './pages/admin/KelolaKontakDarurat';
@@ -144,14 +143,6 @@ export default function App() {
               element={
                 <ProtectedRoute allowedRoles={['admin']}>
                   <InformasiBeritaAdmin />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/moderasi-feed"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <ModerasiFeed />
                 </ProtectedRoute>
               }
             />

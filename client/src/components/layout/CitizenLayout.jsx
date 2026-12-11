@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   FilePlus2,
@@ -11,6 +11,7 @@ import {
   Search,
   Menu,
   X,
+  LogOut,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import './CitizenLayout.css';
@@ -37,7 +38,14 @@ function getInitials(name) {
 
 export default function CitizenLayout({ children, searchQuery = '', onSearchChange }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { user } = useAuth();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+
+  const handleLogout = async () => {
+    setSidebarOpen(false);
+    await logout();
+    navigate('/masuk', { replace: true });
+  };
   const displayUser = {
     initials: getInitials(user?.nama),
     name: user?.nama || 'Warga Depok',
@@ -92,6 +100,18 @@ export default function CitizenLayout({ children, searchQuery = '', onSearchChan
           <div className="sk-sidebar-group">
             <span className="sk-sidebar-group-title">AKUN</span>
             {ACCOUNT_MENU.map(renderMenuItem)}
+          </div>
+
+          <div className="sk-sidebar-group sk-sidebar-group-bottom">
+            <button
+              type="button"
+              className="sk-side-link"
+              onClick={handleLogout}
+              style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
+            >
+              <LogOut size={18} />
+              <span>Keluar</span>
+            </button>
           </div>
         </nav>
       </aside>

@@ -10,7 +10,7 @@ import {
 import CitizenLayout from '../../components/layout/CitizenLayout';
 import NewsCard from '../../components/common/NewsCard';
 import { apiRequest } from '../../api/client';
-import newsImg1 from '../../assets/news-1.svg';
+import { resolveNewsImageUrl } from '../../utils/newsImage';
 import './InformasiBeritaUser.css';
 
 const CATEGORIES = [
@@ -65,7 +65,7 @@ export default function InformasiBeritaUser() {
           body: row.isi,
           author: row.author_name,
           date: formatDate(row.published_at || row.created_at),
-          image: newsImg1,
+          image: resolveNewsImageUrl(row.cover_image),
         }));
         setItems(mapped);
         setTotal(res.data?.total || 0);

@@ -5,7 +5,6 @@ import {
   ClipboardList,
   UserCheck,
   Newspaper,
-  MessageSquareQuote,
   BarChart3,
   Tags,
   PhoneCall,
@@ -44,12 +43,6 @@ const OPERASIONAL_MENU = [
     to: '/admin/informasi-berita',
     label: 'Informasi & Berita',
     Icon: Newspaper,
-    roles: ['admin'],
-  },
-  {
-    to: '/admin/moderasi-feed',
-    label: 'Moderasi Feed',
-    Icon: MessageSquareQuote,
     roles: ['admin'],
   },
   {

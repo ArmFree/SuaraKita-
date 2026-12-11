@@ -5,9 +5,9 @@ import './Navbar.css';
 
 const NAV_LINKS = [
   { to: '/', label: 'Beranda', end: true, sectionId: 'beranda' },
-  { to: '/lacak-laporan', label: 'Lacak Laporan' },
   { to: '/#berita', label: 'Informasi & Berita', sectionId: 'berita' },
   { to: '/#cara-kerja', label: 'Cara Kerja', sectionId: 'cara-kerja' },
+  { to: '/lacak-laporan', label: 'Lacak Laporan' },
 ];
 
 export default function Navbar() {

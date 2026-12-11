@@ -11,6 +11,7 @@ import PublicLayout from '../../components/layout/PublicLayout';
 import CaraKerjaSection from '../../components/common/CaraKerjaSection';
 import NewsCard from '../../components/common/NewsCard';
 import { apiRequest } from '../../api/client';
+import { resolveNewsImageUrl } from '../../utils/newsImage';
 import heroDepok from '../../assets/hero-depok.svg';
 import './LandingPage.css';
 
@@ -52,7 +53,7 @@ export default function LandingPage() {
       .then((res) => {
         if (!active) return;
         const items = (res.data?.items || []).map((item) => ({
-          id: item.berita_id,
+          id: item.news_id,
           category: item.kategori || 'Berita',
           title: item.judul,
           date: item.published_at
@@ -62,7 +63,7 @@ export default function LandingPage() {
                 year: 'numeric',
               })
             : '',
-          image: item.thumbnail_url || null,
+          image: resolveNewsImageUrl(item.cover_image),
         }));
         setLatestNews(items);
       })

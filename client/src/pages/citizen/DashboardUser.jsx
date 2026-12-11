@@ -13,6 +13,7 @@ import StatusBadge from '../../components/common/StatusBadge';
 import NewsCard from '../../components/common/NewsCard';
 import { useAuth } from '../../context/AuthContext';
 import { apiRequest } from '../../api/client';
+import { resolveNewsImageUrl } from '../../utils/newsImage';
 import './DashboardUser.css';
 
 export default function DashboardUser() {
@@ -37,7 +38,7 @@ export default function DashboardUser() {
         setComplaints(Array.isArray(items) ? items : []);
 
         const newsItems = (newsRes.data?.items || []).map((n) => ({
-          id: n.berita_id,
+          id: n.news_id,
           category: n.kategori || 'Berita',
           title: n.judul,
           date: n.published_at
@@ -47,7 +48,7 @@ export default function DashboardUser() {
                 year: 'numeric',
               })
             : '',
-          image: n.thumbnail_url || null,
+          image: resolveNewsImageUrl(n.cover_image),
         }));
         setNewsList(newsItems);
       })
