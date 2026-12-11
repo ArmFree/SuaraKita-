@@ -1,0 +1,229 @@
+.sk-att-section {
+  margin-top: 8px;
+}
+
+.sk-att-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.sk-att-card {
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+
+.sk-att-img-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 150px;
+  padding: 6px;
+  border: none;
+  background-color: #f1f5f9;
+  cursor: pointer;
+}
+
+.sk-att-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.sk-att-zoom-hint {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.sk-att-img-btn:hover .sk-att-zoom-hint {
+  opacity: 1;
+}
+
+.sk-att-placeholder,
+.sk-att-fallback {
+  height: 150px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-muted, #64748b);
+  background-color: #f1f5f9;
+}
+
+.sk-att-fallback {
+  color: #991b1b;
+  background-color: #fef2f2;
+}
+
+.sk-att-footer {
+  padding: 8px 10px;
+  border-top: 1px solid var(--color-border, #e2e8f0);
+  background-color: #ffffff;
+}
+
+.sk-att-filename {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-navy-900, #0f172a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sk-att-doc-card {
+  display: flex;
+  align-items: stretch;
+}
+
+.sk-att-doc-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  background-color: #f8fafc;
+  color: var(--color-navy-900, #0f172a);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.sk-att-doc-btn:hover {
+  background-color: #eef2ff;
+}
+
+.sk-att-doc-btn .sk-att-filename {
+  flex: 1;
+}
+
+.sk-att-error-msg {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: #b91c1c;
+}
+
+/* Lightbox Modal */
+.sk-att-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: rgba(15, 23, 42, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sk-att-lightbox {
+  width: 100%;
+  max-width: 860px;
+  max-height: 90vh;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.35);
+}
+
+.sk-att-lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.sk-att-lightbox-head > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sk-att-lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sk-att-lightbox-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sk-att-lightbox-dl:hover {
+  background-color: #f8fafc;
+}
+
+.sk-att-lightbox-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.sk-att-lightbox-close:hover {
+  background-color: #e2e8f0;
+}
+
+.sk-att-lightbox-body {
+  padding: 16px;
+  background-color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.sk-att-lightbox-img {
+  max-width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  display: block;
+}

@@ -9,12 +9,12 @@ import {
   X,
   MapPin,
   Calendar,
-  Paperclip,
 } from 'lucide-react';
 import CitizenLayout from '../../components/layout/CitizenLayout';
 import StatusBadge from '../../components/common/StatusBadge';
 import ComplaintChatPanel from '../../components/complaints/ComplaintChatPanel';
-import { apiRequest, downloadProtectedFile } from '../../api/client';
+import AttachmentGallery from '../../components/complaints/AttachmentGallery';
+import { apiRequest } from '../../api/client';
 import './LaporanSaya.css';
 
 const STATUS_OPTIONS = [
@@ -303,31 +303,10 @@ export default function LaporanSaya() {
 
             {selectedComplaint.attachments?.length > 0 && (
               <div style={{ marginBottom: '14px' }}>
-                <strong style={{ fontSize: '0.8125rem' }}>Lampiran:</strong>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '6px' }}>
-                  {selectedComplaint.attachments.map((att) => (
-                    <button
-                      key={att.lampiran_id}
-                      type="button"
-                      onClick={() =>
-                        downloadProtectedFile(
-                          `/attachments/${att.lampiran_id}`,
-                          att.file_name
-                        )
-                      }
-                      className="sk-ls-cat-pill"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '5px',
-                        cursor: 'pointer',
-                      }}
-                    >
-                      <Paperclip size={13} />
-                      <span>{att.file_name}</span>
-                    </button>
-                  ))}
-                </div>
+                <strong style={{ fontSize: '0.8125rem' }}>
+                  Lampiran ({selectedComplaint.attachments.length}):
+                </strong>
+                <AttachmentGallery attachments={selectedComplaint.attachments} />
               </div>
             )}
 

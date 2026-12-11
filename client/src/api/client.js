@@ -97,3 +97,24 @@ export async function downloadProtectedFile(path, fallbackFilename = 'download')
   link.remove();
   URL.revokeObjectURL(url);
 }
+
+export async function fetchProtectedBlobUrl(path, signal) {
+  const token = getAuthToken();
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    credentials: 'include',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    signal,
+  });
+
+  if (!response.ok) {
+    const errData = await response.json().catch(() => ({}));
+    const error = new Error(
+      errData.message || `Gagal memuat berkas (${response.status}).`
+    );
+    error.status = response.status;
+    throw error;
+  }
+
+  const blob = await response.blob();
+  return URL.createObjectURL(blob);
+}

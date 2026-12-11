@@ -8,13 +8,13 @@ import {
   User,
   Phone,
   ShieldAlert,
-  Paperclip,
 } from 'lucide-react';
 import AdminLayout from '../../components/layout/AdminLayout';
 import StatusBadge from '../../components/common/StatusBadge';
 import ComplaintChatPanel from '../../components/complaints/ComplaintChatPanel';
+import AttachmentGallery from '../../components/complaints/AttachmentGallery';
 import { useAdminRole } from '../../context/AdminRoleContext';
-import { apiRequest, downloadProtectedFile } from '../../api/client';
+import { apiRequest } from '../../api/client';
 import './AdminShared.css';
 import './VerifikasiLaporan.css';
 
@@ -249,25 +249,7 @@ export default function VerifikasiLaporan() {
                     <strong style={{ fontSize: '0.8125rem', display: 'block', marginBottom: '6px' }}>
                       Lampiran Bukti ({attachments.length})
                     </strong>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                      {attachments.map((att) => (
-                        <button
-                          key={att.lampiran_id}
-                          type="button"
-                          onClick={() =>
-                            downloadProtectedFile(
-                              `/attachments/${att.lampiran_id}`,
-                              att.file_name
-                            )
-                          }
-                          className="sk-adm-btn-outline"
-                          style={{ fontSize: '0.8125rem' }}
-                        >
-                          <Paperclip size={13} />
-                          <span>{att.file_name}</span>
-                        </button>
-                      ))}
-                    </div>
+                    <AttachmentGallery attachments={attachments} />
                   </div>
                 )}
               </section>
