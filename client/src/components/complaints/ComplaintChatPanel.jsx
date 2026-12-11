@@ -1,11 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { io } from 'socket.io-client';
 import { Send, Wifi, WifiOff, RotateCcw, CheckCheck } from 'lucide-react';
-import { apiRequest, getAuthToken } from '../../api/client';
+import { apiRequest, getAuthToken, API_ORIGIN } from '../../api/client';
 import './ComplaintChatPanel.css';
 
-const SOCKET_URL =
-  import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
+const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || API_ORIGIN;
 
 function formatTime(iso) {
   if (!iso) return '';

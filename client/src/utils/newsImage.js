@@ -1,8 +1,5 @@
 import defaultNewsImg from '../assets/news-1.svg';
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
-const API_ORIGIN = API_BASE_URL.replace(/\/api\/v1\/?$/, '');
+import { API_ORIGIN } from '../api/client';
 
 export function resolveNewsImageUrl(coverImage, fallback = defaultNewsImg) {
   if (!coverImage || typeof coverImage !== 'string') {
